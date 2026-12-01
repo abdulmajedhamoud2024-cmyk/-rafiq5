@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="إدارة الحلقات" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>منظومة إدارة الحلقات والمراكز التعليمية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header & Custom Banner */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .header-overlay {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      margin: -16px -20px;
+      padding: 16px 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Buttons & Inputs */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    /* Auth Screen */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #115e59, #0f172a 65%);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .auth-header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .auth-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 16px 0;
+    }
+
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .quick-demo-box {
+      margin-top: 18px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quick-demo-box strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .demo-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .demo-chip:hover { background: var(--primary-light); }
+
+    /* Main Container & Tabs */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .stat-value { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--primary-dark); }
+
+    /* Cards & Tables */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-info { background: var(--info-bg); color: var(--info); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .runtime-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة تسجيل الدخول المباشر (اسم المستخدم + كلمة المرور أو البصمة) -->
+  <section id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">إصدار 3.0 • تطبيق ويب تقدمي متكامل</span>
+        <h1>منظومة إدارة الحلقات والمراكز</h1>
+        <p>دخول مباشر باسم المستخدم وكلمة المرور دون الحاجة لبطاقة دخول</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">اسم المستخدم</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="أدخل اسم المستخدم" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="أدخل كلمة المرور" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول المباشر</button>
+      </form>
+
+      <button type="button" id="authInstallBtn" class="btn btn-success hidden" style="width: 100%; margin-top: 10px;">
+        تثبيت التطبيق على الجهاز
+      </button>
+
+      <div id="biometricSection" class="hidden">
+        <div class="auth-divider">أو</div>
+        <button type="button" id="biometricLoginBtn" class="btn btn-secondary" style="width: 100%;">
+          دخول سريع بالبصمة (المسجل مسبقاً على هذا الجهاز)
+        </button>
+      </div>
+
+      <div class="quick-demo-box">
+        <strong>حسابات تجريبية جاهزة لاختبار الصلاحيات والأدوار:</strong>
+        <span>انقر على أي دور لتعبئة بياناته وتجربة حدود صلاحياته مباشرة:</span>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" data-user="gm" data-pass="Gm@2026">مدير عام</button>
+          <button type="button" class="demo-chip" data-user="center_mgr" data-pass="Center@2026">مدير مركز</button>
+          <button type="button" class="demo-chip" data-user="supervisor" data-pass="Sup@2026">موجه / مشرف</button>
+          <button type="button" class="demo-chip" data-user="teacher" data-pass="Teach@2026">معلم حلقة</button>
+          <button type="button" class="demo-chip" data-user="registrar" data-pass="Reg@2026">شؤون الطلاب والتسجيل</button>
+          <button type="button" class="demo-chip" data-user="accountant" data-pass="Acc@2026">المحاسبة والرسوم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- واجهة التطبيق الرئيسية بعد تسجيل الدخول -->
+  <div id="appShell" class="hidden">
+    <header id="appHeader" class="app-header">
+      <div class="header-overlay">
+        <div class="header-top">
+          <div class="brand-box">
+            <div id="userAvatarBox" class="avatar-circle">م</div>
+            <div>
+              <h1 id="headerOrgTitle" class="brand-title">منظومة إدارة الحلقات والمراكز</h1>
+              <div id="headerUserMeta" class="brand-sub">المستخدم: — | المركز: —</div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span id="headerRoleBadge" class="role-pill">الدور</span>
+            <button type="button" id="installAppBtn" class="btn btn-success btn-sm hidden">تثبيت التطبيق</button>
+            <button type="button" id="registerBioBtn" class="btn btn-ghost btn-sm">تفعيل البصمة</button>
+            <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">خروج</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="runtime-strip">
+        <span id="pwaRuntimeStatus">حالة التشغيل: جاري التحقق من عامل الخدمة والاتصال...</span>
+        <span id="pwaInstallHint" style="color:var(--muted);">جاهز للتثبيت عبر المتصفح أو تغليفه عبر PWABuilder</span>
+      </div>
+
+      <!-- شريط التبويبات الديناميكي حسب صلاحيات الدور -->
+      <nav id="tabsBar" class="tabs-bar" aria-label="أقسام النظام"></nav>
+
+      <!-- 1. لوحة المتابعة والإحصائيات -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div id="roleScopeNotice" class="notice-box"></div>
+        <div id="statsGrid" class="stats-grid"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>ملخص المهام النشطة حسب الدور</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('tasks')">فتح قائمة المهام الكاملة</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المهمة</th>
+                  <th>الدور المستهدف</th>
+                  <th>المركز</th>
+                  <th>الأولوية</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTasksBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. قائمة المهام الموسعة متعددة الأدوار -->
+      <section id="tab-tasks" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>إضافة مهمة جديدة (تُوجَّه حسب الدور والمركز)</span>
+          </div>
+          <form id="addTaskForm" class="grid-3">
+            <div class="form-group">
+              <label for="taskTitle">عنوان المهمة</label>
+              <input type="text" id="taskTitle" class="form-control" placeholder="مثال: مراجعة خطة التسميع الأسبوعية" required />
+            </div>
+            <div class="form-group">
+              <label for="taskRole">الدور المسؤول</label>
+              <select id="taskRole" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="taskCenter">المركز التعليمي</label>
+              <select id="taskCenter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="taskPriority">الأولوية</label>
+              <select id="taskPriority" class="form-control">
+                <option value="عالية">عالية</option>
+                <option value="متوسطة" selected>متوسطة</option>
+                <option value="منخفضة">منخفضة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="taskDue">الموعد المستهدف</label>
+              <input type="date" id="taskDue" class="form-control" required />
+            </div>
+            <div class="form-group" style="display: flex; align-items: flex-end;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">إضافة المهمة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>قائمة المهام (مفلترة تلقائياً حسب صلاحيات دورك)</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <select id="filterTaskRole" class="form-control" style="width: auto;">
+                <option value="ALL">كل الأدوار المسموح رؤيتها</option>
+              </select>
+              <select id="filterTaskStatus" class="form-control" style="width: auto;">
+                <option value="ALL">كل الحالات</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="بانتظار الاعتماد">بانتظار الاعتماد</option>
+                <option value="مكتملة">مكتملة</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المهمة</th>
+                  <th>الدور</th>
+                  <th>المركز</th>
+                  <th>الأولوية</th>
+                  <th>الموعد</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="tasksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. متابعة الحفظ والمراجعة والتثبيت (السرد) للطلاب -->
+      <section id="tab-students" class="tab-panel hidden">
+        <div id="addStudentCard" class="card">
+          <div class="card-title"><span>تسجيل متابعة طالب (الحفظ • المراجعة • التثبيت/السرد)</span></div>
+          <form id="studentForm" class="grid-3">
+            <div class="form-group">
+              <label for="studentName">اسم الطالب</label>
+              <input type="text" id="studentName" class="form-control" placeholder="الاسم الثلاثي للطالب" required />
+            </div>
+            <div class="form-group">
+              <label for="studentCenter">المركز</label>
+              <select id="studentCenter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="hifzProgress">الحفظ (صفحات / مقدار)</label>
+              <input type="text" id="hifzProgress" class="form-control" placeholder="مثال: سورة الملك (1-15)" required />
+            </div>
+            <div class="form-group">
+              <label for="murajaProgress">المراجعة</label>
+              <input type="text" id="murajaProgress" class="form-control" placeholder="مثال: الجزء 28" required />
+            </div>
+            <div class="form-group">
+              <label for="tathbeetProgress">التثبيت (السرد)</label>
+              <input type="text" id="tathbeetProgress" class="form-control" placeholder="مثال: سرد الأجزاء 1-3" required />
+            </div>
+            <div class="form-group" style="display: flex; align-items: flex-end;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ السجل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>سجل الطلاب والمتابعة</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الطالب</th>
+                  <th>المركز</th>
+                  <th>الحفظ</th>
+                  <th>المراجعة</th>
+                  <th>التثبيت (السرد)</th>
+                  <th>التقدير</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. قسم التقارير الميدانية والتوجيه والإرشاد -->
+      <section id="tab-supervision" class="tab-panel hidden">
+        <div id="addSupervisionCard" class="card">
+          <div class="card-title"><span>إضافة تقرير توجيه وإرشاد ميداني</span></div>
+          <form id="supervisionForm" class="grid-2">
+            <div class="form-group">
+              <label for="supCenter">المركز المستهدف</label>
+              <select id="supCenter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="supTeacher">المعلم / الحلقة</label>
+              <input type="text" id="supTeacher" class="form-control" placeholder="مثال: حلقة الإمام الشافعي - أ. سالم" required />
+            </div>
+            <div class="form-group">
+              <label for="supNotes">الملاحظات والتوصيات التربوية والفنية</label>
+              <textarea id="supNotes" rows="2" class="form-control" placeholder="اكتب أبرز الملاحظات والتوصيات..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="supRating">تقييم الأداء</label>
+              <select id="supRating" class="form-control">
+                <option value="ممتاز">ممتاز</option>
+                <option value="جيد جداً">جيد جداً</option>
+                <option value="يحتاج متابعة">يحتاج متابعة</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">اعتماد التقرير الميداني</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>تقارير التوجيه والإشراف</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المركز</th>
+                  <th>الحلقة / المعلم</th>
+                  <th>الموجه</th>
+                  <th>الملاحظات</th>
+                  <th>التقييم</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="supervisionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. قسم المحاسبة والرسوم (مقيد بالأدوار المالية والمدير العام) -->
+      <section id="tab-finance" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title"><span>إضافة قيد رسوم أو مصروف</span></div>
+          <form id="financeForm" class="grid-3">
+            <div class="form-group">
+              <label for="finDesc">البيان</label>
+              <input type="text" id="finDesc" class="form-control" placeholder="مثال: رسوم اشتراك شهر ديسمبر" required />
+            </div>
+            <div class="form-group">
+              <label for="finType">النوع</label>
+              <select id="finType" class="form-control">
+                <option value="إيراد">إيراد</option>
+                <option value="مصروف">مصروف</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="finAmount">المبلغ</label>
+              <input type="number" id="finAmount" min="1" step="0.01" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="finCenter">المركز</label>
+              <select id="finCenter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="display: flex; align-items: flex-end;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ القيد المالي</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>السجل المالي</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>البيان</th>
+                  <th>النوع</th>
+                  <th>المبلغ</th>
+                  <th>المركز</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="financeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. إدارة المستخدمين والصلاحيات (مقيد بالمدير العام ومدير المركز في نطاق مركزه) -->
+      <section id="tab-users" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title"><span>إنشاء حساب مستخدم جديد بصلاحيات محدودة حسب دوره</span></div>
+          <form id="createUserForm" class="grid-3">
+            <div class="form-group">
+              <label for="newUserFullName">الاسم الكامل</label>
+              <input type="text" id="newUserFullName" class="form-control" placeholder="مثال: أ. خالد المنصور" required />
+            </div>
+            <div class="form-group">
+              <label for="newUserUsername">اسم المستخدم للدخول المباشر</label>
+              <input type="text" id="newUserUsername" class="form-control" placeholder="مثال: khaled_sup" required />
+            </div>
+            <div class="form-group">
+              <label for="newUserPassword">كلمة المرور</label>
+              <input type="password" id="newUserPassword" class="form-control" placeholder="كلمة مرور قوية" required />
+            </div>
+            <div class="form-group">
+              <label for="newUserRole">الدور الوظيفي (يحدد الصلاحيات تلقائياً)</label>
+              <select id="newUserRole" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="newUserCenter">المركز التابع له</label>
+              <select id="newUserCenter" class="form-control"></select>
+            </div>
+            <div class="form-group" style="display: flex; align-items: flex-end;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء الحساب</button>
+            </div>
+          </form>
+
+          <div id="rolePermissionsPreview" class="notice-box" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>قائمة الحسابات المسجلة</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>اسم المستخدم</th>
+                  <th>الدور</th>
+                  <th>المركز</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. سلة المحذوفات -->
+      <section id="tab-recycle" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>سلة المحذوفات</span>
+            <button type="button" id="emptyRecycleBtn" class="btn btn-danger btn-sm">إفراغ السلة نهائياً</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>النوع</th>
+                  <th>العنوان / البيان</th>
+                  <th>تاريخ الحذف</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="recycleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. تخصيص المظهر والصور من المعرض -->
+      <section id="tab-appearance" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title"><span>تخصيص المظهر والصور من معرض الجهاز</span></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="orgTitleInput">اسم المنظومة / المركز</label>
+              <input type="text" id="orgTitleInput" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="avatarFileInput">صورة الملف الشخصي (من المعرض)</label>
+              <input type="file" id="avatarFileInput" accept="image/*" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="bannerFileInput">صورة الترويسة العلوية (من المعرض)</label>
+              <input type="file" id="bannerFileInput" accept="image/*" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="bgFileInput">صورة خلفية التطبيق (من المعرض)</label>
+              <input type="file" id="bgFileInput" accept="image/*" class="form-control" />
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="saveAppearanceBtn" class="btn btn-primary">حفظ التخصيص</button>
+            <button type="button" id="resetAppearanceBtn" class="btn btn-secondary">استعادة الافتراضي</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      تصميم م. عبد الماجد حمود الشرعبي
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const ROLES = {
+      gm: {
+        label: 'مدير عام',
+        badgeClass: 'badge-info',
+        description: 'صلاحيات شاملة على جميع المراكز والمهام والمستخدمين وسلة المحذوفات.',
+        canViewAllCenters: true,
+        tabs: ['dashboard', 'tasks', 'students', 'supervision', 'finance', 'users', 'recycle', 'appearance'],
+        perms: {
+          createTask: true,
+          updateTaskStatus: true,
+          deleteTask: true,
+          createStudent: true,
+          editStudent: true,
+          deleteStudent: true,
+          createSupervision: true,
+          deleteSupervision: true,
+          manageFinance: true,
+          manageUsers: true,
+          manageRecycle: true,
+          customizeAppearance: true
+        }
+      },
+      center_mgr: {
+        label: 'مدير مركز',
+        badgeClass: 'badge-success',
+        description: 'صلاحيات إدارة المركز التابع له، متابعة المهام والطلاب والتقارير، وإنشاء حسابات ضمن مركزه.',
+        canViewAllCenters: false,
+        tabs: ['dashboard', 'tasks', 'students', 'supervision', 'users', 'recycle', 'appearance'],
+        perms: {
+          createTask: true,
+          updateTaskStatus: true,
+          deleteTask: true,
+          createStudent: true,
+          editStudent: true,
+          deleteStudent: true,
+          createSupervision: true,
+          deleteSupervision: false,
+          manageFinance: false,
+          manageUsers: true,
+          manageRecycle: true,
+          customizeAppearance: true
+        }
+      },
+      supervisor: {
+        label: 'موجه / مشرف',
+        badgeClass: 'badge-warning',
+        description: 'صلاحيات التوجيه الميداني، متابعة الحفظ والمراجعة والتثبيت، وإدارة مهام الإشراف والتوجيه.',
+        canViewAllCenters: true,
+        tabs: ['dashboard', 'tasks', 'students', 'supervision', 'appearance'],
+        perms: {
+          createTask: true,
+          updateTaskStatus: true,
+          deleteTask: false,
+          createStudent: false,
+          editStudent: true,
+          deleteStudent: false,
+          createSupervision: true,
+          deleteSupervision: true,
+          manageFinance: false,
+          manageUsers: false,
+          manageRecycle: false,
+          customizeAppearance: true
+        }
+      },
+      teacher: {
+        label: 'معلم حلقة',
+        badgeClass: 'badge-success',
+        description: 'صلاحيات محدودة: متابعة الحفظ والمراجعة والتثبيت وتحديث حالة المهام المسندة للمعلم فقط.',
+        canViewAllCenters: false,
+        tabs: ['dashboard', 'tasks', 'students', 'appearance'],
+        perms: {
+          createTask: false,
+          updateTaskStatus: true,
+          deleteTask: false,
+          createStudent: true,
+          editStudent: true,
+          deleteStudent: false,
+          createSupervision: false,
+          deleteSupervision: false,
+          manageFinance: false,
+          manageUsers: false,
+          manageRecycle: false,
+          customizeAppearance: true
+        }
+      },
+      registrar: {
+        label: 'شؤون الطلاب والتسجيل',
+        badgeClass: 'badge-info',
+        description: 'صلاحيات تسجيل بيانات الطلاب وإنجاز مهام شؤون الطلاب والقيد.',
+        canViewAllCenters: false,
+        tabs: ['dashboard', 'tasks', 'students', 'appearance'],
+        perms: {
+          createTask: true,
+          updateTaskStatus: true,
+          deleteTask: false,
+          createStudent: true,
+          editStudent: false,
+          deleteStudent: false,
+          createSupervision: false,
+          deleteSupervision: false,
+          manageFinance: false,
+          manageUsers: false,
+          manageRecycle: false,
+          customizeAppearance: false
+        }
+      },
+      accountant: {
+        label: 'المحاسبة والرسوم',
+        badgeClass: 'badge-warning',
+        description: 'صلاحيات إدارة الرسوم والقيود المالية ومهام التحصيل المالي فقط.',
+        canViewAllCenters: false,
+        tabs: ['dashboard', 'tasks', 'finance', 'appearance'],
+        perms: {
+          createTask: false,
+          updateTaskStatus: true,
+          deleteTask: false,
+          createStudent: false,
+          editStudent: false,
+          deleteStudent: false,
+          createSupervision: false,
+          deleteSupervision: false,
+          manageFinance: true,
+          manageUsers: false,
+          manageRecycle: false,
+          customizeAppearance: false
+        }
+      }
+    };
+
+    const TAB_META = {
+      dashboard: 'الرئيسية',
+      tasks: 'قائمة المهام',
+      students: 'الحفظ والمراجعة والتثبيت',
+      supervision: 'التوجيه والإشراف',
+      finance: 'المحاسبة والرسوم',
+      users: 'المستخدمون والصلاحيات',
+      recycle: 'سلة المحذوفات',
+      appearance: 'المظهر والصور'
+    };
+
+    const CENTERS = ['مركز الرواد العلمي', 'مركز النور التعليمي', 'مركز الفرقان'];
+    const STORAGE_KEY = 'alquran_mgmt_state_v3';
+
+    function hashPassword(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'h_' + (h >>> 0).toString(16);
+    }
+
+    function getDefaultState() {
+      return {
+        sessionUserId: null,
+        biometricCredential: null,
+        appearance: {
+          orgTitle: 'منظومة إدارة الحلقات والمراكز',
+          avatarUrl: '',
+          bannerUrl: '',
+          bgUrl: ''
+        },
+        users: [
+          { id: 'u1', fullName: 'م. عبد الماجد الشرعبي', username: 'gm', passHash: hashPassword('Gm@2026'), role: 'gm', center: 'مركز الرواد العلمي', active: true },
+          { id: 'u2', fullName: 'أ. محمود الصلاحي', username: 'center_mgr', passHash: hashPassword('Center@2026'), role: 'center_mgr', center: 'مركز الرواد العلمي', active: true },
+          { id: 'u3', fullName: 'أ. هاشم فوزي', username: 'supervisor', passHash: hashPassword('Sup@2026'), role: 'supervisor', center: 'مركز الرواد العلمي', active: true },
+          { id: 'u4', fullName: 'أ. أمجد رشاد', username: 'teacher', passHash: hashPassword('Teach@2026'), role: 'teacher', center: 'مركز الرواد العلمي', active: true },
+          { id: 'u5', fullName: 'أ. سامي الكحلاني', username: 'registrar', passHash: hashPassword('Reg@2026'), role: 'registrar', center: 'مركز النور التعليمي', active: true },
+          { id: 'u6', fullName: 'أ. فهد الجعفري', username: 'accountant', passHash: hashPassword('Acc@2026'), role: 'accountant', center: 'مركز الرواد العلمي', active: true }
+        ],
+        tasks: [
+          { id: 't1', title: 'تسميع الحفظ اليومي ومتابعة السرد', role: 'teacher', center: 'مركز الرواد العلمي', priority: 'عالية', due: '2026-12-03', status: 'قيد التنفيذ' },
+          { id: 't2', title: 'زيارة إشرافية لحلقات التحفيظ وتقييم الأداء', role: 'supervisor', center: 'مركز الرواد العلمي', priority: 'عالية', due: '2026-12-04', status: 'قيد التنفيذ' },
+          { id: 't3', title: 'اعتماد خطة النشاط الأسبوعي للمركز', role: 'center_mgr', center: 'مركز الرواد العلمي', priority: 'متوسطة', due: '2026-12-05', status: 'بانتظار الاعتماد' },
+          { id: 't4', title: 'استكمال بيانات قيد الطلاب الجدد والملفات', role: 'registrar', center: 'مركز النور التعليمي', priority: 'متوسطة', due: '2026-12-06', status: 'قيد التنفيذ' },
+          { id: 't5', title: 'مطابقة تحصيل الرسوم الشهرية وإعداد الكشف', role: 'accountant', center: 'مركز الرواد العلمي', priority: 'عالية', due: '2026-12-07', status: 'قيد التنفيذ' },
+          { id: 't6', title: 'مراجعة التقارير العامة وتوزيع الموارد بين المراكز', role: 'gm', center: 'مركز الرواد العلمي', priority: 'عالية', due: '2026-12-10', status: 'قيد التنفيذ' }
+        ],
+        students: [
+          { id: 's1', name: 'عبد الرحمن محمد', center: 'مركز الرواد العلمي', hifz: 'الجزء 30 كاملاً', muraja: 'الجزء 29', tathbeet: 'سرد عم وتبارك', grade: 'ممتاز' },
+          { id: 's2', name: 'يوسف أحمد', center: 'مركز الرواد العلمي', hifz: 'سورة الملك (1-20)', muraja: 'سورة القلم', tathbeet: 'سرد الجزء 30', grade: 'جيد جداً' },
+          { id: 's3', name: 'عمر خالد', center: 'مركز النور التعليمي', hifz: 'سورة البقرة (1-50)', muraja: 'الجزء 28', tathbeet: 'سرد 3 أجزاء', grade: 'ممتاز' }
+        ],
+        supervision: [
+          { id: 'sp1', center: 'مركز الرواد العلمي', teacher: 'حلقة الفاروق - أ. أمجد', supervisor: 'أ. هاشم فوزي', notes: 'انضباط جيد في الحضور وتوزيع وقت التسميع والسرد.', rating: 'ممتاز' }
+        ],
+        finance: [
+          { id: 'f1', desc: 'رسوم تسجيل شهر ديسمبر', type: 'إيراد', amount: 1500, center: 'مركز الرواد العلمي' },
+          { id: 'f2', desc: 'طباعة كشوفات المتابعة والتقييم', type: 'مصروف', amount: 220, center: 'مركز الرواد العلمي' }
+        ],
+        recycleBin: []
+      };
+    }
+
+    let state = loadState();
+    let activeTab = 'dashboard';
+    let deferredInstallPrompt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function getCurrentUser() {
+      if (!state.sessionUserId) return null;
+      return state.users.find((u) => u.id === state.sessionUserId && u.active) || null;
+    }
+
+    function getRoleConfig(user) {
+      return ROLES[user.role] || ROLES.teacher;
+    }
+
+    function canUserAccessTask(user, task) {
+      if (user.role === 'gm') return true;
+      if (user.role === 'center_mgr') return task.center === user.center;
+      if (user.role === 'supervisor') return task.role === 'supervisor' || task.role === 'teacher';
+      return task.role === user.role && task.center === user.center;
+    }
+
+    function canUserModifyTask(user, task) {
+      const roleCfg = getRoleConfig(user);
+      if (!roleCfg.perms.updateTaskStatus) return false;
+      if (user.role === 'gm') return true;
+      if (user.role === 'center_mgr') return task.center === user.center;
+      return task.role === user.role;
+    }
+
+    function canUserAccessCenter(user, center) {
+      const roleCfg = getRoleConfig(user);
+      if (roleCfg.canViewAllCenters) return true;
+      return center === user.center;
+    }
+
+    // دعم تثبيت التطبيق التقدمي (PWA Install Prompt)
+    function updateInstallButtons() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const appBtn = document.getElementById('installAppBtn');
+      const authBtn = document.getElementById('authInstallBtn');
+      const hintEl = document.getElementById('pwaInstallHint');
+
+      if (isStandalone) {
+        appBtn.classList.add('hidden');
+        authBtn.classList.add('hidden');
+        if (hintEl) hintEl.textContent = 'التطبيق يعمل في وضع التطبيق المثبت (Standalone)';
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        appBtn.classList.remove('hidden');
+        authBtn.classList.remove('hidden');
+        if (hintEl) hintEl.textContent = 'تثبيت التطبيق متاح بنقرة واحدة على هذا الجهاز';
+      } else {
+        appBtn.classList.add('hidden');
+        authBtn.classList.add('hidden');
+      }
+    }
+
+    async function triggerAppInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('يمكنك تثبيت التطبيق من قائمة المتصفح أو عبر PWABuilder');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      updateInstallButtons();
+      if (outcome === 'accepted') {
+        showToast('تم بدء تثبيت التطبيق على جهازك');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtons();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtons();
+      showToast('تم تثبيت المنظومة بنجاح');
+    });
+
+    document.getElementById('installAppBtn').addEventListener('click', triggerAppInstall);
+    document.getElementById('authInstallBtn').addEventListener('click', triggerAppInstall);
+
+    function updateRuntimeStatus() {
+      const statusEl = document.getElementById('pwaRuntimeStatus');
+      if (!statusEl) return;
+      const netLabel = navigator.onLine ? 'متصل بالشبكة' : 'وضع عدم الاتصال (Offline)';
+      const swLabel = ('serviceWorker' in navigator) ? 'عامل الخدمة مفعل' : 'بدون عامل خدمة';
+      statusEl.textContent = `حالة التشغيل: ${netLabel} • ${swLabel}`;
+    }
+
+    window.addEventListener('online', updateRuntimeStatus);
+    window.addEventListener('offline', updateRuntimeStatus);
+
+    // تسجيل الدخول المباشر باسم المستخدم وكلمة المرور
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const found = state.users.find(
+        (u) => u.username.toLowerCase() === username && u.passHash === hashPassword(password)
+      );
+
+      if (!found) {
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة');
+        return;
+      }
+      if (!found.active) {
+        showToast('هذا الحساب موقوف حالياً');
+        return;
+      }
+
+      state.sessionUserId = found.id;
+      saveState();
+      document.getElementById('loginForm').reset();
+      renderAll();
+      showToast('مرحباً ' + found.fullName);
+    });
+
+    document.querySelectorAll('.demo-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.getElementById('loginUsername').value = chip.dataset.user;
+        document.getElementById('loginPassword').value = chip.dataset.pass;
+      });
+    });
+
+    function updateBiometricUI() {
+      const bioSec = document.getElementById('biometricSection');
+      if (window.PublicKeyCredential && state.biometricCredential) {
+        bioSec.classList.remove('hidden');
+      } else {
+        bioSec.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('registerBioBtn').addEventListener('click', async () => {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (!window.PublicKeyCredential) {
+        showToast('المتصفح لا يدعم المصادقة بالبصمة');
+        return;
+      }
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userIdBytes = new TextEncoder().encode(user.id);
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'منظومة إدارة الحلقات والمراكز' },
+            user: { id: userIdBytes, name: user.username, displayName: user.fullName },
+            pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+        if (cred) {
+          state.biometricCredential = { userId: user.id, rawId: Array.from(new Uint8Array(cred.rawId)) };
+          saveState();
+          updateBiometricUI();
+          showToast('تم ربط البصمة بحسابك بنجاح');
+        }
+      } catch (err) {
+        showToast('تم إلغاء أو تعذر تفعيل البصمة');
+      }
+    });
+
+    document.getElementById('biometricLoginBtn').addEventListener('click', async () => {
+      if (!state.biometricCredential) return;
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              id: new Uint8Array(state.biometricCredential.rawId),
+              type: 'public-key'
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        const user = state.users.find((u) => u.id === state.biometricCredential.userId && u.active);
+        if (user) {
+          state.sessionUserId = user.id;
+          saveState();
+          renderAll();
+          showToast('تم الدخول بالبصمة: ' + user.fullName);
+        }
+      } catch (e) {
+        showToast('تعذر التحقق بالبصمة، استخدم اسم المستخدم وكلمة المرور');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      state.sessionUserId = null;
+      saveState();
+      renderAll();
+    });
+
+    function switchTab(tabKey) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const roleCfg = getRoleConfig(user);
+      if (!roleCfg.tabs.includes(tabKey)) {
+        showToast('ليس لديك صلاحية للوصول إلى هذا القسم');
+        return;
+      }
+      activeTab = tabKey;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + tabKey);
+      });
+    }
+
+    function populateSelects(user) {
+      const roleCfg = getRoleConfig(user);
+      const roleSelect = document.getElementById('taskRole');
+      const filterRoleSelect = document.getElementById('filterTaskRole');
+      const newUserRoleSelect = document.getElementById('newUserRole');
+
+      const roleEntries = Object.entries(ROLES).filter(([key]) => {
+        if (user.role === 'gm') return true;
+        if (user.role === 'center_mgr') return ['supervisor', 'teacher', 'registrar', 'accountant'].includes(key);
+        return false;
+      });
+
+      roleSelect.innerHTML = Object.entries(ROLES)
+        .filter(([key]) => user.role === 'gm' || key !== 'gm')
+        .map(([key, cfg]) => `<option value="${key}">${cfg.label}</option>`)
+        .join('');
+
+      filterRoleSelect.innerHTML = '<option value="ALL">كل الأدوار المسموح رؤيتها</option>' +
+        Object.entries(ROLES)
+          .filter(([key]) => user.role === 'gm' || user.role === 'center_mgr' || user.role === 'supervisor' || key === user.role)
+          .map(([key, cfg]) => `<option value="${key}">${cfg.label}</option>`)
+          .join('');
+
+      newUserRoleSelect.innerHTML = roleEntries
+        .map(([key, cfg]) => `<option value="${key}">${cfg.label}</option>`)
+        .join('');
+
+      const availableCenters = roleCfg.canViewAllCenters ? CENTERS : [user.center];
+      ['taskCenter', 'studentCenter', 'supCenter', 'finCenter', 'newUserCenter'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = availableCenters.map((c) => `<option value="${c}">${c}</option>`).join('');
+      });
+
+      updateRolePreview();
+    }
+
+    function updateRolePreview() {
+      const sel = document.getElementById('newUserRole');
+      const box = document.getElementById('rolePermissionsPreview');
+      if (!sel || !box) return;
+      const cfg = ROLES[sel.value];
+      if (cfg) {
+        box.textContent = `وصف صلاحيات (${cfg.label}): ${cfg.description}`;
+      }
+    }
+
+    document.getElementById('newUserRole').addEventListener('change', updateRolePreview);
+
+    function renderAppearance() {
+      const app = state.appearance;
+      document.getElementById('headerOrgTitle').textContent = app.orgTitle || 'منظومة إدارة الحلقات والمراكز';
+      document.getElementById('orgTitleInput').value = app.orgTitle || '';
+
+      const avatarBox = document.getElementById('userAvatarBox');
+      const user = getCurrentUser();
+      if (app.avatarUrl) {
+        avatarBox.innerHTML = `<img src="${app.avatarUrl}" alt="صورة الملف الشخصي" />`;
+      } else {
+        avatarBox.textContent = user ? user.fullName.trim().charAt(0) : 'م';
+      }
+
+      const headerEl = document.getElementById('appHeader');
+      if (app.bannerUrl) {
+        headerEl.style.backgroundImage = `url('${app.bannerUrl}')`;
+      } else {
+        headerEl.style.backgroundImage = 'linear-gradient(135deg, #0f172a 0%, #0f766e 100%)';
+      }
+
+      if (app.bgUrl) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(241,245,249,0.88), rgba(241,245,249,0.88)), url('${app.bgUrl}')`;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundAttachment = 'fixed';
+      } else {
+        document.body.style.backgroundImage = 'none';
+      }
+    }
+
+    function readImageFile(inputEl, callback) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return callback(null);
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('saveAppearanceBtn').addEventListener('click', () => {
+      const titleVal = document.getElementById('orgTitleInput').value.trim();
+      if (titleVal) state.appearance.orgTitle = titleVal;
+
+      const applyRest = () => {
+        saveState();
+        renderAppearance();
+        showToast('تم حفظ إعدادات المظهر');
+      };
+
+      readImageFile(document.getElementById('avatarFileInput'), (av) => {
+        if (av) state.appearance.avatarUrl = av;
+        readImageFile(document.getElementById('bannerFileInput'), (bn) => {
+          if (bn) state.appearance.bannerUrl = bn;
+          readImageFile(document.getElementById('bgFileInput'), (bg) => {
+            if (bg) state.appearance.bgUrl = bg;
+            applyRest();
+          });
+        });
+      });
+    });
+
+    document.getElementById('resetAppearanceBtn').addEventListener('click', () => {
+      state.appearance = { orgTitle: 'منظومة إدارة الحلقات والمراكز', avatarUrl: '', bannerUrl: '', bgUrl: '' };
+      saveState();
+      renderAppearance();
+      showToast('تمت استعادة المظهر الافتراضي');
+    });
+
+    document.getElementById('addTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const roleCfg = getRoleConfig(user);
+      if (!roleCfg.perms.createTask) {
+        showToast('دورك لا يتيح إنشاء مهام جديدة');
+        return;
+      }
+      const task = {
+        id: 't_' + Date.now(),
+        title: document.getElementById('taskTitle').value.trim(),
+        role: document.getElementById('taskRole').value,
+        center: document.getElementById('taskCenter').value,
+        priority: document.getElementById('taskPriority').value,
+        due: document.getElementById('taskDue').value,
+        status: 'قيد التنفيذ'
+      };
+      state.tasks.unshift(task);
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('تمت إضافة المهمة وإسنادها للدور المحدد');
+    });
+
+    function cycleTaskStatus(taskId) {
+      const user = getCurrentUser();
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task || !canUserModifyTask(user, task)) {
+        showToast('ليس لديك صلاحية لتعديل هذه المهمة');
+        return;
+      }
+      const order = ['قيد التنفيذ', 'بانتظار الاعتماد', 'مكتملة'];
+      const next = order[(order.indexOf(task.status) + 1) % order.length];
+      task.status = next;
+      saveState();
+      renderAll();
+      showToast('تم تحديث حالة المهمة إلى: ' + next);
+    }
+
+    function deleteItemToRecycle(type, id) {
+      const user = getCurrentUser();
+      const roleCfg = getRoleConfig(user);
+
+      if (type === 'task') {
+        const item = state.tasks.find((x) => x.id === id);
+        if (!item || !roleCfg.perms.deleteTask) return showToast('ليس لديك صلاحية حذف المهام');
+        state.tasks = state.tasks.filter((x) => x.id !== id);
+        state.recycleBin.unshift({ id: 'rb_' + Date.now(), type: 'مهمة', title: item.title, deletedAt: new Date().toLocaleDateString('ar-EG'), payload: { collection: 'tasks', item } });
+      } else if (type === 'student') {
+        const item = state.students.find((x) => x.id === id);
+        if (!item || !roleCfg.perms.deleteStudent) return showToast('ليس لديك صلاحية حذف سجلات الطلاب');
+        state.students = state.students.filter((x) => x.id !== id);
+        state.recycleBin.unshift({ id: 'rb_' + Date.now(), type: 'طالب', title: item.name, deletedAt: new Date().toLocaleDateString('ar-EG'), payload: { collection: 'students', item } });
+      } else if (type === 'supervision') {
+        const item = state.supervision.find((x) => x.id === id);
+        if (!item || !roleCfg.perms.deleteSupervision) return showToast('ليس لديك صلاحية حذف تقارير التوجيه');
+        state.supervision = state.supervision.filter((x) => x.id !== id);
+        state.recycleBin.unshift({ id: 'rb_' + Date.now(), type: 'تقرير توجيه', title: item.teacher, deletedAt: new Date().toLocaleDateString('ar-EG'), payload: { collection: 'supervision', item } });
+      } else if (type === 'finance') {
+        const item = state.finance.find((x) => x.id === id);
+        if (!item || !roleCfg.perms.manageFinance) return showToast('ليس لديك صلاحية حذف القيود المالية');
+        state.finance = state.finance.filter((x) => x.id !== id);
+        state.recycleBin.unshift({ id: 'rb_' + Date.now(), type: 'قيد مالي', title: item.desc, deletedAt: new Date().toLocaleDateString('ar-EG'), payload: { collection: 'finance', item } });
+      }
+
+      saveState();
+      renderAll();
+      showToast('تم نقل العنصر إلى سلة المحذوفات');
+    }
+
+    function restoreRecycleItem(recId) {
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.manageRecycle) return showToast('ليس لديك صلاحية الاستعادة');
+      const idx = state.recycleBin.findIndex((r) => r.id === recId);
+      if (idx === -1) return;
+      const entry = state.recycleBin[idx];
+      state[entry.payload.collection].unshift(entry.payload.item);
+      state.recycleBin.splice(idx, 1);
+      saveState();
+      renderAll();
+      showToast('تمت استعادة العنصر بنجاح');
+    }
+
+    document.getElementById('emptyRecycleBtn').addEventListener('click', () => {
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.manageRecycle) return showToast('ليس لديك صلاحية إفراغ السلة');
+      state.recycleBin = [];
+      saveState();
+      renderAll();
+      showToast('تم إفراغ سلة المحذوفات');
+    });
+
+    document.getElementById('studentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.createStudent) return showToast('ليس لديك صلاحية تسجيل طالب');
+      state.students.unshift({
+        id: 's_' + Date.now(),
+        name: document.getElementById('studentName').value.trim(),
+        center: document.getElementById('studentCenter').value,
+        hifz: document.getElementById('hifzProgress').value.trim(),
+        muraja: document.getElementById('murajaProgress').value.trim(),
+        tathbeet: document.getElementById('tathbeetProgress').value.trim(),
+        grade: 'ممتاز'
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('تم حفظ متابعة الطالب');
+    });
+
+    document.getElementById('supervisionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.createSupervision) return showToast('ليس لديك صلاحية إضافة تقارير التوجيه');
+      state.supervision.unshift({
+        id: 'sp_' + Date.now(),
+        center: document.getElementById('supCenter').value,
+        teacher: document.getElementById('supTeacher').value.trim(),
+        supervisor: user.fullName,
+        notes: document.getElementById('supNotes').value.trim(),
+        rating: document.getElementById('supRating').value
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('تم اعتماد تقرير التوجيه الميداني');
+    });
+
+    document.getElementById('financeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.manageFinance) return showToast('ليس لديك صلاحية إضافة قيود مالية');
+      state.finance.unshift({
+        id: 'f_' + Date.now(),
+        desc: document.getElementById('finDesc').value.trim(),
+        type: document.getElementById('finType').value,
+        amount: Number(document.getElementById('finAmount').value),
+        center: document.getElementById('finCenter').value
+      });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast('تم حفظ القيد المالي');
+    });
+
+    document.getElementById('createUserForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!getRoleConfig(user).perms.manageUsers) return showToast('ليس لديك صلاحية إنشاء حسابات');
+
+      const username = document.getElementById('newUserUsername').value.trim().toLowerCase();
+      if (state.users.some((u) => u.username.toLowerCase() === username)) {
+        return showToast('اسم المستخدم مستخدم مسبقاً، اختر اسماً آخر');
+      }
+
+      const chosenRole = document.getElementById('newUserRole').value;
+      const chosenCenter = user.role === 'gm' ? document.getElementById('newUserCenter').value : user.center;
+
+      state.users.push({
+        id: 'u_' + Date.now(),
+        fullName: document.getElementById('newUserFullName').value.trim(),
+        username,
+        passHash: hashPassword(document.getElementById('newUserPassword').value),
+        role: chosenRole,
+        center: chosenCenter,
+        active: true
+      });
+
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast(`تم إنشاء الحساب (${username}) بدور (${ROLES[chosenRole].label}) ويمكنه الدخول مباشرة`);
+    });
+
+    function toggleUserActive(userId) {
+      const current = getCurrentUser();
+      if (current.role !== 'gm') {
+        return showToast('تعديل حالة الحسابات متاح للمدير العام فقط');
+      }
+      if (userId === current.id) {
+        return showToast('لا يمكنك تعطيل حسابك الحالي');
+      }
+      const target = state.users.find((u) => u.id === userId);
+      if (target) {
+        target.active = !target.active;
+        saveState();
+        renderAll();
+        showToast('تم تحديث حالة الحساب');
+      }
+    }
+
+    document.getElementById('filterTaskRole').addEventListener('change', renderTasks);
+    document.getElementById('filterTaskStatus').addEventListener('change', renderTasks);
+
+    function renderTasks() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const roleCfg = getRoleConfig(user);
+
+      document.getElementById('addTaskForm').style.display = roleCfg.perms.createTask ? 'grid' : 'none';
+
+      const roleFilter = document.getElementById('filterTaskRole').value;
+      const statusFilter = document.getElementById('filterTaskStatus').value;
+
+      const visibleTasks = state.tasks.filter((t) => {
+        if (!canUserAccessTask(user, t)) return false;
+        if (roleFilter !== 'ALL' && t.role !== roleFilter) return false;
+        if (statusFilter !== 'ALL' && t.status !== statusFilter) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('tasksTableBody');
+      if (!visibleTasks.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">لا توجد مهام ضمن نطاق صلاحياتك الحالية</td></tr>';
+      } else {
+        tbody.innerHTML = visibleTasks.map((t) => {
+          const rInfo = ROLES[t.role] || { label: t.role, badgeClass: 'badge-info' };
+          const stClass = t.status === 'مكتملة' ? 'badge-success' : (t.status === 'بانتظار الاعتماد' ? 'badge-warning' : 'badge-info');
+          const canMod = canUserModifyTask(user, t);
+          return `
+            <tr>
+              <td><strong>${t.title}</strong></td>
+              <td><span class="badge ${rInfo.badgeClass}">${rInfo.label}</span></td>
+              <td>${t.center}</td>
+              <td>${t.priority}</td>
+              <td>${t.due}</td>
+              <td><span class="badge ${stClass}">${t.status}</span></td>
+              <td>
+                ${canMod ? `<button type="button" class="btn btn-secondary btn-sm" onclick="cycleTaskStatus('${t.id}')">تغيير الحالة</button>` : '<span style="color:var(--muted);font-size:11px;">عرض فقط</span>'}
+                ${roleCfg.perms.deleteTask ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteItemToRecycle('task','${t.id}')">حذف</button>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const dashBody = document.getElementById('dashboardTasksBody');
+      const dashTasks = visibleTasks.slice(0, 5);
+      dashBody.innerHTML = dashTasks.length ? dashTasks.map((t) => {
+        const rInfo = ROLES[t.role] || { label: t.role, badgeClass: 'badge-info' };
+        const stClass = t.status === 'مكتملة' ? 'badge-success' : 'badge-warning';
+        return `
+          <tr>
+            <td>${t.title}</td>
+            <td><span class="badge ${rInfo.badgeClass}">${rInfo.label}</span></td>
+            <td>${t.center}</td>
+            <td>${t.priority}</td>
+            <td><span class="badge ${stClass}">${t.status}</span></td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">لا توجد مهام معروضة</td></tr>';
+    }
+
+    function renderStudents() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const roleCfg = getRoleConfig(user);
+      document.getElementById('addStudentCard').style.display = roleCfg.perms.createStudent ? 'block' : 'none';
+
+      const rows = state.students.filter((s) => canUserAccessCenter(user, s.center));
+      const tbody = document.getElementById('studentsTableBody');
+      tbody.innerHTML = rows.length ? rows.map((s) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.center}</td>
+          <td>${s.hifz}</td>
+          <td>${s.muraja}</td>
+          <td>${s.tathbeet}</td>
+          <td><span class="badge badge-success">${s.grade}</span></td>
+          <td>
+            ${roleCfg.perms.deleteStudent ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteItemToRecycle('student','${s.id}')">حذف</button>` : '<span style="color:var(--muted);font-size:11px;">متابعة</span>'}
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">لا توجد سجلات طلاب</td></tr>';
+    }
+
+    function renderSupervision() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const roleCfg = getRoleConfig(user);
+      document.getElementById('addSupervisionCard').style.display = roleCfg.perms.createSupervision ? 'block' : 'none';
+
+      const rows = state.supervision.filter((sp) => canUserAccessCenter(user, sp.center));
+      const tbody = document.getElementById('supervisionTableBody');
+      tbody.innerHTML = rows.length ? rows.map((sp) => `
+        <tr>
+          <td>${sp.center}</td>
+          <td><strong>${sp.teacher}</strong></td>
+          <td>${sp.supervisor}</td>
+          <td>${sp.notes}</td>
+          <td><span class="badge badge-info">${sp.rating}</span></td>
+          <td>
+            ${roleCfg.perms.deleteSupervision ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteItemToRecycle('supervision','${sp.id}')">حذف</button>` : '<span style="color:var(--muted);font-size:11px;">عرض</span>'}
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد تقارير توجيه</td></tr>';
+    }
+
+    function renderFinance() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const rows = state.finance.filter((f) => canUserAccessCenter(user, f.center));
+      const tbody = document.getElementById('financeTableBody');
+      tbody.innerHTML = rows.length ? rows.map((f) => `
+        <tr>
+          <td><strong>${f.desc}</strong></td>
+          <td><span class="badge ${f.type === 'إيراد' ? 'badge-success' : 'badge-danger'}">${f.type}</span></td>
+          <td>${f.amount}</td>
+          <td>${f.center}</td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteItemToRecycle('finance','${f.id}')">حذف</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">لا توجد قيود مالية</td></tr>';
+    }
+
+    function renderUsers() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const visibleUsers = state.users.filter((u) => user.role === 'gm' || u.center === user.center);
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = visibleUsers.map((u) => {
+        const rInfo = ROLES[u.role] || { label: u.role, badgeClass: 'badge-info' };
+        return `
+          <tr>
+            <td><strong>${u.fullName}</strong></td>
+            <td><code>${u.username}</code></td>
+            <td><span class="badge ${rInfo.badgeClass}">${rInfo.label}</span></td>
+            <td>${u.center}</td>
+            <td><span class="badge ${u.active ? 'badge-success' : 'badge-danger'}">${u.active ? 'نشط' : 'موقوف'}</span></td>
+            <td>
+              ${user.role === 'gm' && u.id !== user.id ? `<button type="button" class="btn btn-secondary btn-sm" onclick="toggleUserActive('${u.id}')">${u.active ? 'إيقاف' : 'تفعيل'}</button>` : '<span style="color:var(--muted);font-size:11px;">مقيد بالمدير العام</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderRecycle() {
+      const tbody = document.getElementById('recycleTableBody');
+      tbody.innerHTML = state.recycleBin.length ? state.recycleBin.map((r) => `
+        <tr>
+          <td><span class="badge badge-warning">${r.type}</span></td>
+          <td><strong>${r.title}</strong></td>
+          <td>${r.deletedAt}</td>
+          <td>
+            <button type="button" class="btn btn-success btn-sm" onclick="restoreRecycleItem('${r.id}')">استعادة</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">سلة المحذوفات فارغة</td></tr>';
+    }
+
+    function renderStats(user) {
+      const visibleTasks = state.tasks.filter((t) => canUserAccessTask(user, t));
+      const completedTasks = visibleTasks.filter((t) => t.status === 'مكتملة').length;
+      const visibleStudents = state.students.filter((s) => canUserAccessCenter(user, s.center)).length;
+      const visibleSup = state.supervision.filter((sp) => canUserAccessCenter(user, sp.center)).length;
+
+      document.getElementById('roleScopeNotice').textContent =
+        `نطاق صلاحياتك (${getRoleConfig(user).label}): ${getRoleConfig(user).description}`;
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">المهام ضمن نطاقك</div>
+          <div class="stat-value">${visibleTasks.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">المهام المكتملة</div>
+          <div class="stat-value">${completedTasks}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">سجلات الطلاب</div>
+          <div class="stat-value">${visibleStudents}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">تقارير التوجيه</div>
+          <div class="stat-value">${visibleSup}</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const user = getCurrentUser();
+      const authScreen = document.getElementById('authScreen');
+      const appShell = document.getElementById('appShell');
+
+      updateBiometricUI();
+      updateInstallButtons();
+      updateRuntimeStatus();
+
+      if (!user) {
+        authScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        return;
+      }
+
+      authScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+
+      const roleCfg = getRoleConfig(user);
+      document.getElementById('headerUserMeta').textContent = `المستخدم: ${user.fullName} | المركز: ${user.center}`;
+      const badge = document.getElementById('headerRoleBadge');
+      badge.textContent = roleCfg.label;
+
+      if (!roleCfg.tabs.includes(activeTab)) {
+        activeTab = roleCfg.tabs[0] || 'dashboard';
+      }
+
+      const tabsBar = document.getElementById('tabsBar');
+      tabsBar.innerHTML = roleCfg.tabs.map((tKey) => `
+        <button type="button" class="tab-btn ${tKey === activeTab ? 'active' : ''}" data-tab="${tKey}" onclick="switchTab('${tKey}')">
+          ${TAB_META[tKey]}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + activeTab);
+      });
+
+      populateSelects(user);
+      renderAppearance();
+      renderStats(user);
+      renderTasks();
+      renderStudents();
+      renderSupervision();
+      renderFinance();
+      renderUsers();
+      renderRecycle();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(() => updateRuntimeStatus()).catch(() => {});
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
